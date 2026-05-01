@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Se Vende Lote en Prusia - Pozuzo, Pasco</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f4f8f2;
+      color:#222;
+    }
+
+    /* NAVBAR */
+    nav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:#14532d;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      padding:15px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:10px 18px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#facc15;
+    }
+
+    /* HERO */
+    header{
+      background:
+      linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    header h1{
+      font-size:4rem;
+      font-weight:800;
+      max-width:1100px;
+      text-transform:uppercase;
+    }
+
+    header h2{
+      color:#facc15;
+      font-size:2rem;
+      margin:15px 0;
+    }
+
+    header p{
+      font-size:1.2rem;
+      max-width:950px;
+      line-height:1.9;
+    }
+
+    .btn{
+      margin-top:25px;
+      display:inline-block;
+      padding:16px 35px;
+      background:#16a34a;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#15803d;
+      transform:scale(1.05);
+    }
+
+    section{
+      padding:80px 8%;
+    }
+
+    h2{
+      text-align:center;
+      color:#14532d;
+      font-size:2.7rem;
+      margin-bottom:20px;
+    }
+
+    .subtitle{
+      text-align:center;
+      max-width:900px;
+      margin:0 auto 45px auto;
+      color:#555;
+      line-height:1.8;
+      font-size:1.1rem;
+    }
+
+    /* BENEFICIOS */
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card h3{
+      color:#166534;
+      margin-bottom:15px;
+    }
+
+    .card ul{
+      padding-left:20px;
+      line-height:2;
+    }
+
+    /* UBICACION */
+    .location{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .location img{
+      width:100%;
+      border-radius:15px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* GALERIA */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:18px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      border-radius:15px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.15);
+      transition:0.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    /* ANUNCIO */
+    .promo{
+      background:#14532d;
+      color:white;
+      padding:50px;
+      border-radius:20px;
+      max-width:1000px;
+      margin:auto;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .promo h3{
+      text-align:center;
+      font-size:2rem;
+      margin-bottom:20px;
+      color:#facc15;
+    }
+
+    .promo p{
+      line-height:2;
+      font-size:1.1rem;
+    }
+
+    /* FORMULARIO */
+    form{
+      max-width:750px;
+      margin:auto;
+      background:white;
+      padding:35px;
+      border-radius:15px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    form input, form textarea{
+      padding:15px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      font-size:1rem;
+    }
+
+    form button{
+      padding:15px;
+      border:none;
+      background:#16a34a;
+      color:white;
+      border-radius:10px;
+      font-size:1.1rem;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    form button:hover{
+      background:#15803d;
+    }
+
+    footer{
+      background:#14532d;
+      color:white;
+      text-align:center;
+      padding:35px 20px;
+      margin-top:30px;
+    }
+
+    .highlight{
+      color:#facc15;
+      font-weight:bold;
+    }
+
+    @media(max-width:900px){
+      .location{
+        grid-template-columns:1fr;
+      }
+
+      header h1{
+        font-size:2.4rem;
+      }
+
+      header h2{
+        font-size:1.3rem;
+      }
+
+      .promo{
+        padding:30px;
+      }
+    }
+  </style>
+
+  <script>
+    function validarFormulario(){
+      let nombre=document.getElementById("nombre").value.trim();
+      let telefono=document.getElementById("telefono").value.trim();
+      let mensaje=document.getElementById("mensaje").value.trim();
+
+      if(nombre==="" || telefono==="" || mensaje===""){
+        alert("Por favor completa todos los campos.");
+        return false;
+      }
+
+      if(telefono.length < 9){
+        alert("Ingrese un número válido.");
+        return false;
+      }
+
+      alert("Gracias por tu interés. Erick se comunicará contigo pronto.");
+      return true;
+    }
+  </script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#beneficios">Beneficios</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#galeria">Galería</a>
+    <a href="#anuncio">Anuncio</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio">
+    <h1>🏡 Se Vende Lote en Prusia – Pozuzo 🌿</h1>
+    <h2>Ubicación estratégica | Zona turística | Alta valorización</h2>
+    <p>
+      📍 Cerca de la pista principal (PE-5NA) <br>
+      🍽️ A solo 5 minutos caminando del restaurante típico de Prusia <br>
+      🌄 Zona tranquila, turística y con gran potencial de inversión
+    </p>
+    <a href="#contacto" class="btn">Solicita Información Ahora</a>
+  </header>
+
+  <!-- BENEFICIOS -->
+  <section id="beneficios">
+    <h2>¿Por Qué Invertir en Prusia - Pozuzo?</h2>
+
+    <p class="subtitle">
+      Pozuzo es uno de los destinos más atractivos de la selva central peruana,
+      reconocido por su historia austroalemana, belleza natural y crecimiento turístico.
+    </p>
+
+    <div class="benefits">
+
+      <div class="card">
+        <h3>📍 Excelente Ubicación</h3>
+        <ul>
+          <li>Cerca de la pista principal</li>
+          <li>A 5 minutos del restaurante típico</li>
+          <li>Zona estratégica</li>
+          <li>Alta valorización</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🏡 Ideal Para</h3>
+        <ul>
+          <li>Casa de campo</li>
+          <li>Hospedaje / cabañas</li>
+          <li>Negocio turístico</li>
+          <li>Inversión segura</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>📄 Beneficios</h3>
+        <ul>
+          <li>Documentación en regla</li>
+          <li>Zona tranquila</li>
+          <li>Clima agradable</li>
+          <li>Entorno natural</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- UBICACION -->
+  <section id="ubicacion">
+    <h2>Ubicación del Lote</h2>
+
+    <div class="location">
+      <div>
+        <p style="font-size:1.1rem; line-height:2;">
+          Ubicado en <span class="highlight">Prusia, Pozuzo - Pasco, Perú</span>,
+          cerca de puntos turísticos y rodeado de naturaleza.
+        </p>
+
+        <br>
+
+        <p style="font-size:1.1rem; line-height:2;">
+          Una excelente oportunidad para desarrollar vivienda, hospedaje
+          o negocio turístico en una zona de constante crecimiento.
+        </p>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Pozuzo">
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <h2>Galería Real de Pozuzo - Prusia</h2>
+
+    <p class="subtitle">
+      Inspirado en el verdadero entorno de Pozuzo: tradición, arquitectura,
+      naturaleza y potencial turístico.
+    </p>
+
+    <div class="gallery">
+
+      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80" alt="Iglesia">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Paisaje">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Naturaleza">
+      <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80" alt="Turismo">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80" alt="Bosques">
+      <img src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=900&q=80" alt="Arquitectura">
+
+    </div>
+  </section>
+
+  <!-- ANUNCIO -->
+  <section id="anuncio">
+    <h2>Anuncio Final</h2>
+
+    <div class="promo">
+      <h3>🏡 SE VENDE LOTE EN PRUSIA – POZUZO 🌿</h3>
+
+      <p>
+        📍 Ubicación estratégica en sector Prusia, Pozuzo<br>
+        🚗 Cerca de la pista principal (PE-5NA)<br>
+        🍽️ A solo 5 minutos caminando del restaurante típico de Prusia<br>
+        🌄 Zona turística, tranquila y de alta valorización<br><br>
+
+        ✅ Ideal para casa de campo<br>
+        ✅ Perfecto para hospedaje / cabañas<br>
+        ✅ Excelente para negocio turístico<br>
+        ✅ Inversión segura con gran potencial<br><br>
+
+        📄 Documentación en regla<br>
+        📲 Contacto: Erick – 967 884 259
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2>Contáctame Ahora</h2>
+
+    <form onsubmit="return validarFormulario()">
+      <input type="text" id="nombre" placeholder="Nombre completo">
+      <input type="text" id="telefono" placeholder="Número de celular">
+      <textarea id="mensaje" rows="5" placeholder="Escribe tu consulta"></textarea>
+      <button type="submit">Enviar Consulta</button>
+    </form>
+
+    <p style="text-align:center; margin-top:25px; font-size:1.2rem;">
+      📲 Erick: <strong>967 884 259</strong>
+    </p>
+
+    <p style="text-align:center; margin-top:10px; color:#166534; font-weight:bold;">
+      Se dará comisión a quien ayude a concretar la venta
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>¡Invierte hoy en Prusia – Pozuzo, un lugar con historia, naturaleza y gran futuro!</p>
+    <p>© 2026 Venta de Lotes en Prusia, Pozuzo - Pasco</p>
+  </footer>
+
+</body>
+</html>
